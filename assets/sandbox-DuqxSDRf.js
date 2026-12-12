@@ -1,1 +1,0 @@
-const a="https://shared-instance-production.up.railway.app/t/sandbox".replace(/\/+$/,""),e=[{slug:"sunday-kitchen-braamfontein",label:"Braamfontein",note:"open, the full menu"},{slug:"sunday-kitchen-rosebank",label:"Rosebank",note:"open, the full menu"},{slug:"sunday-kitchen-hatfield",label:"Hatfield",note:"closed, no breakfast"}],n=e[0].slug;export{a as S,n as a,e as b};

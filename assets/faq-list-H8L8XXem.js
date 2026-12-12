@@ -1,1 +1,0 @@
-import{j as s}from"./app-BkRleZrO.js";function e({questions:r}){return s.jsx("div",{className:"support-faq-list",children:r.map(i=>s.jsxs("details",{children:[s.jsxs("summary",{children:[i.question,s.jsx("span",{"aria-hidden":"true",children:"+"})]}),s.jsx("p",{children:i.answer})]},i.question))})}export{e as F};
