@@ -1,4 +1,4 @@
-import{r as i,j as e,k as j,l as g,m as b,B as a,A as c,P as w}from"./app-mG-Bboct.js";/* empty css                       */import{P as f,a as l,F as y,b as v,O as k}from"./ProductPage-4B0a-uNq.js";import{c as S}from"./api-routes-BzUFXXiu.js";import"./index-BMlg4hDf.js";import"./Eyebrow-DhrUMLZ4.js";import"./Reveal-DeoLDpQ9.js";const p=[{method:"GET",path:"/api/v1/stores",open:!0,what:"List the stores",request:"curl https://<instance-domain>/api/v1/stores",status:"200 OK",response:`{
+import{r as i,j as e,k as j,l as g,m as b,B as a,A as c,P as w}from"./app-BmXqrBUS.js";/* empty css                       */import{P as f,a as l,F as y,b as v,O as k}from"./ProductPage-C__Tf07k.js";import{c as S}from"./api-routes-BzUFXXiu.js";import"./index-C55hKvTt.js";import"./Eyebrow-J-W93RIT.js";import"./Reveal-g6YwR3pP.js";const p=[{method:"GET",path:"/api/v1/stores",open:!0,what:"List the stores",request:"curl https://<instance-domain>/api/v1/stores",status:"200 OK",response:`{
   "data": [
     {
       "id": "9f2c...",

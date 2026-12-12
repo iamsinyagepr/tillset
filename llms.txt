@@ -1,12 +1,12 @@
 # Tillset
 
-> The all-in-one POS, online storefront and API platform for growing businesses. Run your tills offline, manage the kitchen and drivers, or build custom storefronts on your own API. $30/month, no commission.
+> The all-in-one POS, online storefront and API platform for growing businesses. Run your tills offline, manage the kitchen and drivers, or build custom storefronts on your own API. $5/month, then R1–R2 an order.
 
 Each business gets its own running system: its own database, its own deploy of the business API, the Manager, Kitchen, Coordinator and Driver apps pointed at it, and documented routes to build a storefront or any other client on. Money is integer cents end to end; prices are always worked out on the server.
 
 ## Site
 
-- [Home](https://iamsinyagepr.github.io/tillset/): The all-in-one POS, online storefront and API platform for growing businesses. Run your tills offline, manage the kitchen and drivers, or build custom storefronts on your own API. $30/month, no commission.
+- [Home](https://iamsinyagepr.github.io/tillset/): The all-in-one POS, online storefront and API platform for growing businesses. Run your tills offline, manage the kitchen and drivers, or build custom storefronts on your own API. $5/month, then R1–R2 an order.
 - [Products](https://iamsinyagepr.github.io/tillset/products): Connected apps around one business: Manager for the till, Kitchen for the board, Coordinator for the order queue, Driver for deliveries, online storefronts, and a business API.
 - [Manager](https://iamsinyagepr.github.io/tillset/products/manager): The manager app: a till that keeps selling offline, a kitchen board by stage, the order queue, menus, stock, staff and drivers, on Android phones and tablets.
 - [Kitchen](https://iamsinyagepr.github.io/tillset/products/kitchen): Tillset Kitchen: orders from the till and online on one board, waiting, preparing and ready, coloured by how long each has waited.
@@ -14,7 +14,7 @@ Each business gets its own running system: its own database, its own deploy of t
 - [Driver](https://iamsinyagepr.github.io/tillset/products/driver): Tillset Driver: delivery offers to accept, directions to the door, and location shared live with the shop and customer while on a job.
 - [Storefronts](https://iamsinyagepr.github.io/tillset/products/storefronts): An online store in your brand, on the web and as Android and iOS apps, with orders landing on the same till and kitchen board as your counter sales.
 - [Business API](https://iamsinyagepr.github.io/tillset/products/api): Every business gets its own API and database: stores, menus, guest sign-in, quotes, orders and live tracking, with a reference, an OpenAPI document and a JS/TS SDK.
-- [Pricing](https://iamsinyagepr.github.io/tillset/pricing): One price: $30 a month for your own database and business API, hosted and managed, with every Tillset app on top. No commission. Prices in USD.
+- [Pricing](https://iamsinyagepr.github.io/tillset/pricing): $5 a month keeps your own database and business API live, with every Tillset app on top, plus R1 per counter order and R2 per online order, paid by your customers. No percentage commission.
 - [FAQ](https://iamsinyagepr.github.io/tillset/faq): Answers about Tillset in everyday language: getting started, what it costs, running more than one shop, online ordering, and building something custom.
 - [Download](https://iamsinyagepr.github.io/tillset/download): Install Tillset on Windows: your businesses, stores and tills in one app. The manager app for Android is coming soon.
 - [Contact](https://iamsinyagepr.github.io/tillset/contact): Questions about the platform, your setup or a project? Reach Tillset directly by email or WhatsApp.
