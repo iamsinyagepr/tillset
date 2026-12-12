@@ -1,0 +1,1 @@
+function e(n,o,{whole:r=!1}={}){const a=Math.abs(Math.round(n)),t=o==="ZAR",s=String(Math.floor(a/100)).replace(/\B(?=(\d{3})+$)/g,t?" ":","),c=r?"":(t?",":".")+String(a%100).padStart(2,"0");return`${n<0?"−":""}${t?"R":"$"}${s}${c}`}export{e as f};

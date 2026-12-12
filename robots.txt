@@ -1,0 +1,5 @@
+# Tillset (https://iamsinyagepr.github.io/tillset): everything here is public. The console is not indexed.
+User-agent: *
+Allow: /
+
+Sitemap: https://iamsinyagepr.github.io/tillset/sitemap.xml

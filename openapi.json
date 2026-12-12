@@ -1,0 +1,2092 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Upskale business API (customer-facing routes)",
+    "version": "v1",
+    "description": "The routes a customer app needs: browse, sign in, order, pay and track. Generated from the server's router (scripts/generate-api-reference.mjs), so the paths, methods and path parameters are exact. Request and response bodies are not described here: see the API reference in the docs for those, or use the JS/TS SDK (@sinyagepr/storefront-sdk), which is typed. Money is integer minor units (cents); prices are always worked out on the server."
+  },
+  "servers": [
+    {
+      "url": "https://{instanceDomain}",
+      "description": "Your own instance. Its address is on its page in the console.",
+      "variables": {
+        "instanceDomain": {
+          "default": "your-instance.example",
+          "description": "Your instance's address, without https://"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "addon-groups"
+    },
+    {
+      "name": "addresses"
+    },
+    {
+      "name": "auth"
+    },
+    {
+      "name": "categories"
+    },
+    {
+      "name": "cities"
+    },
+    {
+      "name": "cuisines"
+    },
+    {
+      "name": "custom-charges"
+    },
+    {
+      "name": "delivery-presets"
+    },
+    {
+      "name": "devices"
+    },
+    {
+      "name": "directions"
+    },
+    {
+      "name": "health"
+    },
+    {
+      "name": "ikhokha"
+    },
+    {
+      "name": "manager"
+    },
+    {
+      "name": "me"
+    },
+    {
+      "name": "orders"
+    },
+    {
+      "name": "payfast"
+    },
+    {
+      "name": "payments"
+    },
+    {
+      "name": "places"
+    },
+    {
+      "name": "products"
+    },
+    {
+      "name": "public-holidays"
+    },
+    {
+      "name": "ride-assignments"
+    },
+    {
+      "name": "rides"
+    },
+    {
+      "name": "stores"
+    },
+    {
+      "name": "yoco"
+    }
+  ],
+  "paths": {
+    "/api/v1/addon-groups/{groupID}": {
+      "get": {
+        "operationId": "getAddonGroupsGroupID",
+        "tags": [
+          "addon-groups"
+        ],
+        "parameters": [
+          {
+            "name": "groupID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/addon-groups/{groupID}/addons": {
+      "get": {
+        "operationId": "getAddonGroupsGroupIDAddons",
+        "tags": [
+          "addon-groups"
+        ],
+        "parameters": [
+          {
+            "name": "groupID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/addresses": {
+      "get": {
+        "operationId": "getAddresses",
+        "tags": [
+          "addresses"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "post": {
+        "operationId": "postAddresses",
+        "tags": [
+          "addresses"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/addresses/{addressID}": {
+      "get": {
+        "operationId": "getAddressesAddressID",
+        "tags": [
+          "addresses"
+        ],
+        "parameters": [
+          {
+            "name": "addressID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patchAddressesAddressID",
+        "tags": [
+          "addresses"
+        ],
+        "parameters": [
+          {
+            "name": "addressID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteAddressesAddressID",
+        "tags": [
+          "addresses"
+        ],
+        "parameters": [
+          {
+            "name": "addressID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/email/change": {
+      "post": {
+        "operationId": "postAuthEmailChange",
+        "tags": [
+          "auth"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/email/confirm": {
+      "post": {
+        "operationId": "postAuthEmailConfirm",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "get": {
+        "operationId": "getAuthEmailConfirm",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/google": {
+      "post": {
+        "operationId": "postAuthGoogle",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/guest": {
+      "post": {
+        "operationId": "postAuthGuest",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password": {
+      "post": {
+        "operationId": "postAuthPassword",
+        "tags": [
+          "auth"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password/forgot": {
+      "post": {
+        "operationId": "postAuthPasswordForgot",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password/reset": {
+      "post": {
+        "operationId": "postAuthPasswordReset",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "get": {
+        "operationId": "getAuthPasswordReset",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/resend-verification": {
+      "post": {
+        "operationId": "postAuthResendVerification",
+        "tags": [
+          "auth"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/sign-in": {
+      "post": {
+        "operationId": "postAuthSignIn",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/sign-up": {
+      "post": {
+        "operationId": "postAuthSignUp",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/verify-email": {
+      "post": {
+        "operationId": "postAuthVerifyEmail",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "get": {
+        "operationId": "getAuthVerifyEmail",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{categoryID}": {
+      "get": {
+        "operationId": "getCategoriesCategoryID",
+        "tags": [
+          "categories"
+        ],
+        "parameters": [
+          {
+            "name": "categoryID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/cities": {
+      "get": {
+        "operationId": "getCities",
+        "tags": [
+          "cities"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/cuisines": {
+      "get": {
+        "operationId": "getCuisines",
+        "tags": [
+          "cuisines"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/custom-charges/{chargeID}": {
+      "patch": {
+        "operationId": "patchCustomChargesChargeID",
+        "tags": [
+          "custom-charges"
+        ],
+        "parameters": [
+          {
+            "name": "chargeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteCustomChargesChargeID",
+        "tags": [
+          "custom-charges"
+        ],
+        "parameters": [
+          {
+            "name": "chargeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/delivery-presets/{presetID}": {
+      "patch": {
+        "operationId": "patchDeliveryPresetsPresetID",
+        "tags": [
+          "delivery-presets"
+        ],
+        "parameters": [
+          {
+            "name": "presetID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteDeliveryPresetsPresetID",
+        "tags": [
+          "delivery-presets"
+        ],
+        "parameters": [
+          {
+            "name": "presetID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/devices/claim": {
+      "post": {
+        "operationId": "postDevicesClaim",
+        "tags": [
+          "devices"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/directions/route": {
+      "get": {
+        "operationId": "getDirectionsRoute",
+        "tags": [
+          "directions"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "health"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ikhokha/cancel/{orderID}": {
+      "get": {
+        "operationId": "getIkhokhaCancelOrderID",
+        "tags": [
+          "ikhokha"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ikhokha/failed/{orderID}": {
+      "get": {
+        "operationId": "getIkhokhaFailedOrderID",
+        "tags": [
+          "ikhokha"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ikhokha/pay/{orderID}": {
+      "get": {
+        "operationId": "getIkhokhaPayOrderID",
+        "tags": [
+          "ikhokha"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ikhokha/return/{orderID}": {
+      "get": {
+        "operationId": "getIkhokhaReturnOrderID",
+        "tags": [
+          "ikhokha"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ikhokha/webhook": {
+      "post": {
+        "operationId": "postIkhokhaWebhook",
+        "tags": [
+          "ikhokha"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/manager/stores": {
+      "get": {
+        "operationId": "getManagerStores",
+        "tags": [
+          "manager"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "getMe",
+        "tags": [
+          "me"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteMe",
+        "tags": [
+          "me"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/me/device-tokens": {
+      "post": {
+        "operationId": "postMeDeviceTokens",
+        "tags": [
+          "me"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteMeDeviceTokens",
+        "tags": [
+          "me"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/me/roles": {
+      "get": {
+        "operationId": "getMeRoles",
+        "tags": [
+          "me"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "operationId": "postOrders",
+        "tags": [
+          "orders"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "get": {
+        "operationId": "getOrders",
+        "tags": [
+          "orders"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}": {
+      "get": {
+        "operationId": "getOrdersOrderID",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/cancel": {
+      "post": {
+        "operationId": "postOrdersOrderIDCancel",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/events": {
+      "get": {
+        "operationId": "getOrdersOrderIDEvents",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/force-status": {
+      "patch": {
+        "operationId": "patchOrdersOrderIDForceStatus",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/history": {
+      "get": {
+        "operationId": "getOrdersOrderIDHistory",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/items": {
+      "patch": {
+        "operationId": "patchOrdersOrderIDItems",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/payfast": {
+      "post": {
+        "operationId": "postOrdersOrderIDPayfast",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/payment": {
+      "post": {
+        "operationId": "postOrdersOrderIDPayment",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/payments": {
+      "get": {
+        "operationId": "getOrdersOrderIDPayments",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderID}/review": {
+      "post": {
+        "operationId": "postOrdersOrderIDReview",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "get": {
+        "operationId": "getOrdersOrderIDReview",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/orders/quote": {
+      "post": {
+        "operationId": "postOrdersQuote",
+        "tags": [
+          "orders"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/cancel/{orderID}": {
+      "get": {
+        "operationId": "getPayfastCancelOrderID",
+        "tags": [
+          "payfast"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/notify": {
+      "post": {
+        "operationId": "postPayfastNotify",
+        "tags": [
+          "payfast"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/pay/{orderID}": {
+      "get": {
+        "operationId": "getPayfastPayOrderID",
+        "tags": [
+          "payfast"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/return/{orderID}": {
+      "get": {
+        "operationId": "getPayfastReturnOrderID",
+        "tags": [
+          "payfast"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/ride/cancel/{rideID}": {
+      "get": {
+        "operationId": "getPayfastRideCancelRideID",
+        "tags": [
+          "payfast"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/ride/pay/{rideID}": {
+      "get": {
+        "operationId": "getPayfastRidePayRideID",
+        "tags": [
+          "payfast"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payfast/ride/return/{rideID}": {
+      "get": {
+        "operationId": "getPayfastRideReturnRideID",
+        "tags": [
+          "payfast"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/payments/online": {
+      "get": {
+        "operationId": "getPaymentsOnline",
+        "tags": [
+          "payments"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/places/autocomplete": {
+      "get": {
+        "operationId": "getPlacesAutocomplete",
+        "tags": [
+          "places"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/places/details": {
+      "get": {
+        "operationId": "getPlacesDetails",
+        "tags": [
+          "places"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/places/nearby-destinations": {
+      "get": {
+        "operationId": "getPlacesNearbyDestinations",
+        "tags": [
+          "places"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/places/reverse": {
+      "get": {
+        "operationId": "getPlacesReverse",
+        "tags": [
+          "places"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/products/{productID}": {
+      "get": {
+        "operationId": "getProductsProductID",
+        "tags": [
+          "products"
+        ],
+        "parameters": [
+          {
+            "name": "productID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/products/{productID}/addon-groups": {
+      "get": {
+        "operationId": "getProductsProductIDAddonGroups",
+        "tags": [
+          "products"
+        ],
+        "parameters": [
+          {
+            "name": "productID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/public-holidays": {
+      "get": {
+        "operationId": "getPublicHolidays",
+        "tags": [
+          "public-holidays"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ride-assignments/{assignmentID}/accept": {
+      "post": {
+        "operationId": "postRideAssignmentsAssignmentIDAccept",
+        "tags": [
+          "ride-assignments"
+        ],
+        "parameters": [
+          {
+            "name": "assignmentID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/ride-assignments/{assignmentID}/decline": {
+      "post": {
+        "operationId": "postRideAssignmentsAssignmentIDDecline",
+        "tags": [
+          "ride-assignments"
+        ],
+        "parameters": [
+          {
+            "name": "assignmentID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides": {
+      "post": {
+        "operationId": "postRides",
+        "tags": [
+          "rides"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      },
+      "get": {
+        "operationId": "getRides",
+        "tags": [
+          "rides"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/{rideID}": {
+      "get": {
+        "operationId": "getRidesRideID",
+        "tags": [
+          "rides"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/{rideID}/cancel": {
+      "post": {
+        "operationId": "postRidesRideIDCancel",
+        "tags": [
+          "rides"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/{rideID}/events": {
+      "get": {
+        "operationId": "getRidesRideIDEvents",
+        "tags": [
+          "rides"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/{rideID}/payfast": {
+      "post": {
+        "operationId": "postRidesRideIDPayfast",
+        "tags": [
+          "rides"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/{rideID}/status": {
+      "patch": {
+        "operationId": "patchRidesRideIDStatus",
+        "tags": [
+          "rides"
+        ],
+        "parameters": [
+          {
+            "name": "rideID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/driver-availability": {
+      "get": {
+        "operationId": "getRidesDriverAvailability",
+        "tags": [
+          "rides"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/rides/quote": {
+      "post": {
+        "operationId": "postRidesQuote",
+        "tags": [
+          "rides"
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores": {
+      "get": {
+        "operationId": "getStores",
+        "tags": [
+          "stores"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}": {
+      "get": {
+        "operationId": "getStoresStoreID",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/addon-groups": {
+      "get": {
+        "operationId": "getStoresStoreIDAddonGroups",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/cart": {
+      "get": {
+        "operationId": "getStoresStoreIDCart",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/categories": {
+      "get": {
+        "operationId": "getStoresStoreIDCategories",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/custom-charges": {
+      "get": {
+        "operationId": "getStoresStoreIDCustomCharges",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/delivery-options": {
+      "get": {
+        "operationId": "getStoresStoreIDDeliveryOptions",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/delivery-presets": {
+      "get": {
+        "operationId": "getStoresStoreIDDeliveryPresets",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/kitchen-presence": {
+      "get": {
+        "operationId": "getStoresStoreIDKitchenPresence",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Needs a bearer token.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/menu": {
+      "get": {
+        "operationId": "getStoresStoreIDMenu",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/menu/events": {
+      "get": {
+        "operationId": "getStoresStoreIDMenuEvents",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Any signed-in account.",
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/order-board": {
+      "get": {
+        "operationId": "getStoresStoreIDOrderBoard",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/products": {
+      "get": {
+        "operationId": "getStoresStoreIDProducts",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/reviews": {
+      "get": {
+        "operationId": "getStoresStoreIDReviews",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/stores/{storeID}/trading-hours": {
+      "get": {
+        "operationId": "getStoresStoreIDTradingHours",
+        "tags": [
+          "stores"
+        ],
+        "parameters": [
+          {
+            "name": "storeID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/yoco/cancel/{orderID}": {
+      "get": {
+        "operationId": "getYocoCancelOrderID",
+        "tags": [
+          "yoco"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/yoco/failed/{orderID}": {
+      "get": {
+        "operationId": "getYocoFailedOrderID",
+        "tags": [
+          "yoco"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/yoco/pay/{orderID}": {
+      "get": {
+        "operationId": "getYocoPayOrderID",
+        "tags": [
+          "yoco"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/yoco/return/{orderID}": {
+      "get": {
+        "operationId": "getYocoReturnOrderID",
+        "tags": [
+          "yoco"
+        ],
+        "parameters": [
+          {
+            "name": "orderID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    },
+    "/api/v1/yoco/webhook": {
+      "post": {
+        "operationId": "postYocoWebhook",
+        "tags": [
+          "yoco"
+        ],
+        "security": [],
+        "responses": {
+          "default": {
+            "description": "JSON. An error is { \"error\": code, \"message\": text, \"fields\"?: { name: problem } }."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A token from POST /api/v1/auth/guest, /auth/sign-in or /auth/sign-up."
+      }
+    }
+  }
+}
